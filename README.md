@@ -29,16 +29,6 @@ On utilise une VM **Debian** sur Proxmox : légère, sans interface graphique et
 | Réseau | vmbr0 (réseau de la salle), IP en DHCP |
 | Logiciels installés | serveur SSH + utilitaires usuels du système |
  
-![Configuration de la VM dans Proxmox](captures/01-vm-proxmox.png)
- 
-À l'installation de Debian, on décoche « environnement de bureau » et « GNOME » pour avoir une VM minimale.
- 
-![Sélection des logiciels à l'installation de Debian](captures/02-debian-logiciels.png)
- 
-On administre la VM en SSH avec PuTTY : on se connecte avec un utilisateur standard (Debian bloque la connexion SSH de root par mot de passe), puis on passe en root avec `su -`.
- 
-![Connexion SSH avec PuTTY](captures/03-putty.png)
- 
 ## 2. Script `install_docker.sh`
  
 Le script installe Docker depuis le **dépôt officiel de Docker**, et non le paquet `docker.io` de Debian qui est souvent plus ancien. On a donc toujours la dernière version de Docker et de Docker Compose.
