@@ -13,7 +13,6 @@ On déploie **WordPress** (site web) et **Zabbix** (supervision) dans des conten
 | `install_docker.sh` | Script qui installe Docker et Docker Compose (dernière version) |
 | `docker-compose.yml` | Définit les 5 conteneurs : WordPress, Zabbix et leurs bases de données |
 | `.env.example` | Modèle des mots de passe des bases de données |
-| `.gitignore` | Empêche d'envoyer le fichier `.env` (mots de passe) sur GitHub |
 | `README.md` | Ce document |
 | `captures/` | Captures d'écran du TP |
 
