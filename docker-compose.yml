@@ -3,10 +3,10 @@ services:
     image: mariadb:10.11
     restart: unless-stopped
     environment:
-      MARIADB_ROOT_PASSWORD: ${WP_DB_ROOT_PASSWORD}
+      MARIADB_ROOT_PASSWORD: RootWordpress2026
       MARIADB_DATABASE: wordpress
       MARIADB_USER: wordpress
-      MARIADB_PASSWORD: ${WP_DB_PASSWORD}
+      MARIADB_PASSWORD: MdpWordpress2026
     volumes:
       - wordpress-db:/var/lib/mysql
  
@@ -21,7 +21,7 @@ services:
       WORDPRESS_DB_HOST: wordpress-db
       WORDPRESS_DB_NAME: wordpress
       WORDPRESS_DB_USER: wordpress
-      WORDPRESS_DB_PASSWORD: ${WP_DB_PASSWORD}
+      WORDPRESS_DB_PASSWORD: MdpWordpress2026
     volumes:
       - wordpress-data:/var/www/html
 
@@ -30,10 +30,10 @@ services:
     restart: unless-stopped
     command: --character-set-server=utf8mb4 --collation-server=utf8mb4_bin
     environment:
-      MARIADB_ROOT_PASSWORD: ${ZBX_DB_ROOT_PASSWORD}
+      MARIADB_ROOT_PASSWORD: RootZabbix2026
       MARIADB_DATABASE: zabbix
       MARIADB_USER: zabbix
-      MARIADB_PASSWORD: ${ZBX_DB_PASSWORD}
+      MARIADB_PASSWORD: MdpZabbix2026
     volumes:
       - zabbix-db:/var/lib/mysql
  
@@ -46,7 +46,7 @@ services:
       DB_SERVER_HOST: zabbix-db
       MYSQL_DATABASE: zabbix
       MYSQL_USER: zabbix
-      MYSQL_PASSWORD: ${ZBX_DB_PASSWORD}
+      MYSQL_PASSWORD: MdpZabbix2026
 
   zabbix-web:
     image: zabbix/zabbix-web-nginx-mysql:alpine-7.0-latest
@@ -60,7 +60,7 @@ services:
       DB_SERVER_HOST: zabbix-db
       MYSQL_DATABASE: zabbix
       MYSQL_USER: zabbix
-      MYSQL_PASSWORD: ${ZBX_DB_PASSWORD}
+      MYSQL_PASSWORD: MdpZabbix2026
       PHP_TZ: Europe/Paris
  
 volumes:

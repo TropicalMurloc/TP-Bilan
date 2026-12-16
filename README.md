@@ -12,7 +12,6 @@ On déploie **WordPress** (site web) et **Zabbix** (supervision) dans des conten
 |---|---|
 | `install_docker.sh` | Script qui installe Docker et Docker Compose (dernière version) |
 | `docker-compose.yml` | Définit les 5 conteneurs : WordPress, Zabbix et leurs bases de données |
-| `.env.example` | Modèle des mots de passe des bases de données |
 | `README.md` | Ce document |
 | `captures/` | Captures d'écran du TP |
 
@@ -52,7 +51,7 @@ Tous les conteneurs sont décrits dans `docker-compose.yml`.
 - **Mapping de ports** : seules les interfaces web sont accessibles depuis le réseau (8080 et 8081). Les bases de données restent dans le réseau interne Docker.
 - **Réseau interne** : Docker Compose met les conteneurs dans le même réseau, ils se joignent par leur nom (ex : `wordpress-db`).
 - **Volumes** : les données (`wordpress-db`, `wordpress-data`, `zabbix-db`) sont gardées même si on supprime les conteneurs.
-- **Mots de passe** : ils sont dans un fichier `.env` qui n'est pas envoyé sur GitHub. On publie seulement le modèle `.env.example`.
+- **Mots de passe** : les mots de passe des bases de données sont définis directement dans `docker-compose.yml`.
 - **restart: unless-stopped** : les conteneurs redémarrent tout seuls après un reboot de la VM.
 
 ![Conteneurs démarrés avec docker compose ps](captures/02-docker-compose-ps.png)
@@ -76,14 +75,7 @@ chmod +x install_docker.sh
 ./install_docker.sh
 ```
 
-3. Créer le fichier des mots de passe (puis les modifier si besoin) :
-
-```bash
-cp .env.example .env
-nano .env
-```
-
-4. Lancer les conteneurs :
+3. Lancer les conteneurs :
 
 ```bash
 docker compose up -d
